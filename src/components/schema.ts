@@ -1,6 +1,6 @@
 import { products, routes, SITE_URL, CONTACT_EMAIL, LEGAL_NAME, BRAND_NAME, DOC_NUMBER, EFFECTIVE_ISO, FOUNDER, SUNBIZ_URL, lastmod, type Copy, type PageKey } from '../i18n/content';
 
-// JSON-LD mirrors only what the page shows. Add address, phone and sameAs when Walter confirms them.
+// JSON-LD mirrors only what the page shows. Add address and phone when Walter confirms them.
 const ORG_ID = `${SITE_URL}/#organization`;
 const SITE_ID = `${SITE_URL}/#website`;
 const FOUNDER_ID = `${SITE_URL}/founder/#person`;
@@ -21,6 +21,8 @@ const organization = (t: Copy) => ({
   foundingLocation: { '@type': 'AdministrativeArea', name: 'Florida, United States' },
   identifier: { '@type': 'PropertyValue', propertyID: 'Florida Division of Corporations Document Number', value: DOC_NUMBER, url: SUNBIZ_URL },
   areaServed: ['US', 'Latin America'],
+  // Company profiles only; Walter's personal LinkedIn is never linked (it shows his employer).
+  sameAs: ['https://www.linkedin.com/company/maxnova-luci-global/', 'https://www.crunchbase.com/organization/maxnova-luci-global', SUNBIZ_URL],
   knowsLanguage: ['en', 'es'],
   founder: { '@id': FOUNDER_ID },
   brand: products.map((p) => ({ '@type': 'Brand', name: p.name, url: p.url })),
