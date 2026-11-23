@@ -22,7 +22,7 @@ const organization = (t: Copy) => ({
   identifier: { '@type': 'PropertyValue', propertyID: 'Florida Division of Corporations Document Number', value: DOC_NUMBER, url: SUNBIZ_URL },
   areaServed: ['US', 'Latin America'],
   // Company profiles only; Walter's personal LinkedIn is never linked (it shows his employer).
-  sameAs: ['https://www.linkedin.com/company/maxnova-luci-global/', 'https://www.crunchbase.com/organization/maxnova-luci-global', SUNBIZ_URL],
+  sameAs: ['https://www.linkedin.com/company/maxnova-luci-global/', 'https://www.crunchbase.com/organization/maxnova-luci-global', 'https://clutch.co/profile/maxnova-luci-global', SUNBIZ_URL],
   knowsLanguage: ['en', 'es'],
   founder: { '@id': FOUNDER_ID },
   brand: products.map((p) => ({ '@type': 'Brand', name: p.name, url: p.url })),
