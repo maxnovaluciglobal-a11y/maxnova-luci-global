@@ -31,8 +31,8 @@ An operator, not an agency: its claims are its own products, live and clickable 
 - Vercel team is on Pro; commits must still be authored by `maxnovaluciglobal@gmail.com` or deploys are blocked.
 - Public repo: anything committed is published. Never commit account numbers, EIN or tax data.
 - Public registry: Florida document number L26000222229, filed 2026-04-20, effective 2026-04-21 (Sunbiz). Sunbiz lists two managers: never write 'sole owner' or 'sole founder'.
-- Public address and phone (decided by Walter 2026-11-23 for directory profiles): 10482 NW 31st Terrace, Office 1D, Doral, FL 33172 (Sunbiz principal office) and +1 786-465-4790 (company Quo line). Not yet shown on this site.
-- Undecided / pending from Walter: usage figures, showing the address and phone on this site, Walter's personal LinkedIn (his profile reveals his employer: never link it or use it in sameAs).
+- Public address and phone (decided by Walter 2026-11-23 for directory profiles): 10482 NW 31st Terrace, Office 1D, Doral, FL 33172 (Sunbiz principal office) and +1 786-465-4790 (company Quo line). Shown on the company page, the footer and the Organization JSON-LD since 2026-11-23.
+- Undecided / pending from Walter: usage figures, Walter's personal LinkedIn (his profile reveals his employer: never link it or use it in sameAs).
 
 ## Brand Commitments
 - Legal name exactly "MAXNOVA & LUCI GLOBAL LLC" (Sunbiz capitalisation); brand name "Maxnova & Luci Global".

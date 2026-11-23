@@ -13,6 +13,11 @@ export const DOC_NUMBER = 'L26000222229';
 export const FILED_ISO = '2026-04-20';
 export const EFFECTIVE_ISO = '2026-04-21';
 export const FOUNDER = 'Walter La Madriz';
+// Sunbiz principal office and the company line; public since 2026-11-23 (Walter's decision).
+export const ADDRESS = { street: '10482 NW 31st Terrace, Office 1D', city: 'Doral', region: 'FL', postal: '33172', country: 'US' };
+export const ADDRESS_LINE = `${ADDRESS.street}, ${ADDRESS.city}, ${ADDRESS.region} ${ADDRESS.postal}`;
+export const PHONE = '+1 786-465-4790';
+export const PHONE_HREF = 'tel:+17864654790';
 export const SUNBIZ_URL =
   'https://search.sunbiz.org/Inquiry/CorporationSearch/SearchResultDetail?inquiryType=DocumentNumber&aggregateId=flal-l26000222229-008c3fa8-b3e4-4293-ab13-3261c8b1f5b3&directionType=Initial&searchNameOrder=MAXNOVALUCIGLOBAL%20L260002222290&searchTerm=L26000222229';
 
@@ -33,7 +38,7 @@ export const lastmod: Record<PageKey, string> = {
   home: '2026-11-20',
   products: '2026-11-20',
   services: '2026-11-20',
-  company: '2026-11-20',
+  company: '2026-11-23',
   log: '2026-11-20',
   studio: '2026-11-20',
   founder: '2026-11-20',
@@ -604,6 +609,8 @@ const en = {
       { k: 'Founder', v: FOUNDER },
       { k: 'Reach', v: 'Companies and people across Latin America, from the United States' },
       { k: 'Email', v: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}` },
+      { k: 'Phone', v: PHONE, href: PHONE_HREF },
+      { k: 'Address', v: `${ADDRESS_LINE}, USA` },
     ],
     verifyH2: 'Verify it yourself',
     verify: 'The Florida Division of Corporations publishes this registration. Principal address, registered agent and authorized persons are in that record.',
@@ -623,9 +630,9 @@ const en = {
       { q: 'How can I verify the company?', a: `Search document number ${DOC_NUMBER} on Sunbiz, the Florida Division of Corporations registry. The company was filed on April 20, 2026.` },
       { q: 'Does it give legal or tax advice?', a: 'No. We are not a law firm or an accounting firm. Legal and tax matters belong with licensed professionals.' },
       { q: 'Are you a holding company?', a: 'The products belong to a single LLC. They are not separate subsidiaries.' },
-      { q: 'Where is the company based?', a: 'It is registered in Florida, United States, and builds for companies and people across Latin America. The principal address is in the Sunbiz record.' },
+      { q: 'Where is the company based?', a: 'It is registered in Florida, United States, and builds for companies and people across Latin America. Its principal office is at 10482 NW 31st Terrace, Office 1D, Doral, Florida.' },
       { q: 'How many customers do you have?', a: 'We are early and do not publish customer numbers yet. Every product can be tried today.' },
-      { q: 'How do I get in touch?', a: `Use the contact form or write to ${CONTACT_EMAIL}.` },
+      { q: 'How do I get in touch?', a: `Use the contact form, write to ${CONTACT_EMAIL} or call ${PHONE}.` },
     ],
   },
   studioPage: {
@@ -1051,6 +1058,8 @@ const es: Copy = {
       { k: 'Fundador', v: FOUNDER },
       { k: 'Alcance', v: 'Empresas y personas de toda Latinoamérica, desde Estados Unidos' },
       { k: 'Email', v: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}` },
+      { k: 'Teléfono', v: PHONE, href: PHONE_HREF },
+      { k: 'Dirección', v: `${ADDRESS_LINE}, USA` },
     ],
     verifyH2: 'Compruébalo tú mismo',
     verify: 'La División de Corporaciones de Florida publica este registro. La dirección principal, el agente registrado y las personas autorizadas están en esa ficha.',
@@ -1070,9 +1079,9 @@ const es: Copy = {
       { q: '¿Cómo verifico la empresa?', a: `Busca el número de documento ${DOC_NUMBER} en Sunbiz, el registro de la División de Corporaciones de Florida. La empresa se registró el 20 de abril de 2026.` },
       { q: '¿Da asesoría legal o tributaria?', a: 'No. No somos un estudio de abogados ni una firma contable. Los temas legales y tributarios corresponden a profesionales con licencia.' },
       { q: '¿Son un holding?', a: 'Los productos pertenecen a una sola LLC. No son filiales separadas.' },
-      { q: '¿Dónde está la empresa?', a: 'Está registrada en Florida, Estados Unidos, y construye para empresas y personas de toda Latinoamérica. La dirección principal figura en la ficha de Sunbiz.' },
+      { q: '¿Dónde está la empresa?', a: 'Está registrada en Florida, Estados Unidos, y construye para empresas y personas de toda Latinoamérica. Su oficina principal está en 10482 NW 31st Terrace, Office 1D, Doral, Florida.' },
       { q: '¿Cuántos clientes tienen?', a: 'Estamos al comienzo y todavía no publicamos cifras de clientes. Cada producto se puede probar hoy.' },
-      { q: '¿Cómo los contacto?', a: `Con el formulario de contacto o escribiendo a ${CONTACT_EMAIL}.` },
+      { q: '¿Cómo los contacto?', a: `Con el formulario de contacto, escribiendo a ${CONTACT_EMAIL} o llamando al ${PHONE}.` },
     ],
   },
   studioPage: {

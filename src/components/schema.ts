@@ -1,6 +1,6 @@
-import { products, routes, SITE_URL, CONTACT_EMAIL, LEGAL_NAME, BRAND_NAME, DOC_NUMBER, EFFECTIVE_ISO, FOUNDER, SUNBIZ_URL, lastmod, type Copy, type PageKey } from '../i18n/content';
+import { products, routes, SITE_URL, CONTACT_EMAIL, ADDRESS, PHONE, LEGAL_NAME, BRAND_NAME, DOC_NUMBER, EFFECTIVE_ISO, FOUNDER, SUNBIZ_URL, lastmod, type Copy, type PageKey } from '../i18n/content';
 
-// JSON-LD mirrors only what the page shows. Add address and phone when Walter confirms them.
+// JSON-LD mirrors only what the page shows.
 const ORG_ID = `${SITE_URL}/#organization`;
 const SITE_ID = `${SITE_URL}/#website`;
 const FOUNDER_ID = `${SITE_URL}/founder/#person`;
@@ -16,6 +16,8 @@ const organization = (t: Copy) => ({
   url: `${SITE_URL}/`,
   logo: { '@type': 'ImageObject', url: `${SITE_URL}/apple-touch-icon.png` },
   email: CONTACT_EMAIL,
+  telephone: PHONE.replace(/[ -]/g, ''),
+  address: { '@type': 'PostalAddress', streetAddress: ADDRESS.street, addressLocality: ADDRESS.city, addressRegion: ADDRESS.region, postalCode: ADDRESS.postal, addressCountry: ADDRESS.country },
   description: t.companyPage.lead,
   foundingDate: EFFECTIVE_ISO,
   foundingLocation: { '@type': 'AdministrativeArea', name: 'Florida, United States' },

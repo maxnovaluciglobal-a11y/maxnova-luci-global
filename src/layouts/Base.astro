@@ -6,7 +6,7 @@ import displayFont from '@fontsource-variable/bricolage-grotesque/files/bricolag
 import textFont from '@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2?url';
 import Arrow from '../components/Arrow.astro';
 import Mark from '../components/Mark.astro';
-import { SITE_URL, BRAND_NAME, LEGAL_NAME, DOC_NUMBER, SUNBIZ_URL, CONTACT_EMAIL, routes, type Copy, type PageKey } from '../i18n/content';
+import { SITE_URL, BRAND_NAME, LEGAL_NAME, DOC_NUMBER, SUNBIZ_URL, CONTACT_EMAIL, ADDRESS_LINE, PHONE, PHONE_HREF, routes, type Copy, type PageKey } from '../i18n/content';
 
 interface Props {
   t: Copy;
@@ -112,6 +112,7 @@ const year = new Date().getFullYear();
           <div>
             <p class="footer__brand"><Mark /> {LEGAL_NAME}</p>
             <p>{t.footer.registered} · <a href={SUNBIZ_URL} rel="noopener" target="_blank">{DOC_NUMBER}</a></p>
+            <p>{ADDRESS_LINE}</p>
           </div>
           <nav aria-label={t.footer.sections}>
             {links.map((l) => <a href={routes[l.key][t.lang]}>{l.label}</a>)}
@@ -125,6 +126,7 @@ const year = new Date().getFullYear();
           </nav>
           <div>
             <p><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+            <p><a href={PHONE_HREF}>{PHONE}</a></p>
             <p><a href={ctaHref}>{t.nav.cta}<Arrow /></a></p>
           </div>
           <p class="footer__copy">© {year} {LEGAL_NAME}. {t.footer.rights}</p>
