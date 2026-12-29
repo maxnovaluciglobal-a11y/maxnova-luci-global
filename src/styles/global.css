@@ -618,7 +618,8 @@ html { scrollbar-color: var(--line-2) var(--bg); }
   .footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .co-founder__photo { max-width: 320px; min-height: 0; aspect-ratio: 1; }
 }
-@media (max-width: 900px) {
+/* Five links plus the brand need about 960px in Spanish. */
+@media (max-width: 980px) {
   .nav__links { display: none; }
   .nav__menu { display: block; }
   .sv { grid-template-columns: 1fr; }
@@ -679,6 +680,7 @@ html { scrollbar-color: var(--line-2) var(--bg); }
 .article__table th, .article__table td { text-align: left; padding: 11px 12px 11px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
 .article__table thead th { color: var(--muted); font-weight: 500; font-size: 0.8125rem; }
 .article__table tbody th a { font-weight: 700; color: var(--cobalt); }
+.article .ledger div:last-child { border-bottom: 0; }
 .article__more { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-top: 18px; border-top: 1px solid var(--line); padding-top: 10px; }
 .entries li.entries--two { grid-template-columns: 120px 1fr; }
 @media (max-width: 760px) {

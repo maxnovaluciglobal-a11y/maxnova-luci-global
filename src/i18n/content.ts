@@ -2,7 +2,7 @@
 // Only publish facts that can be verified (see PRODUCT.md → Evidence on Hand).
 
 export type Lang = 'en' | 'es';
-export type PageKey = 'home' | 'products' | 'services' | 'company' | 'log' | 'studio' | 'founder' | 'privacy' | 'terms';
+export type PageKey = 'home' | 'products' | 'services' | 'company' | 'log' | 'studio' | 'founder' | 'suppliers' | 'privacy' | 'terms';
 
 export const SITE_URL = 'https://maxnovaluci.com';
 // Forwarded to the company Gmail by Cloudflare Email Routing (since 2026-11-03).
@@ -16,6 +16,8 @@ export const FOUNDER = 'Walter La Madriz';
 // Sunbiz principal office and the company line; public since 2026-11-23 (Walter's decision).
 export const ADDRESS = { street: '10482 NW 31st Terrace, Office 1D', city: 'Doral', region: 'FL', postal: '33172', country: 'US' };
 export const ADDRESS_LINE = `${ADDRESS.street}, ${ADDRESS.city}, ${ADDRESS.region} ${ADDRESS.postal}`;
+// Supplier mail only; everything else goes to CONTACT_EMAIL.
+export const PURCHASING_EMAIL = 'purchasing@maxnovaluci.com';
 export const PHONE = '+1 786-465-4790';
 export const PHONE_HREF = 'tel:+17864654790';
 export const SUNBIZ_URL =
@@ -29,6 +31,7 @@ export const routes: Record<PageKey, Record<Lang, string>> = {
   log: { en: '/log/', es: '/es/registro/' },
   studio: { en: '/software-studio/', es: '/es/estudio-de-software/' },
   founder: { en: '/founder/', es: '/es/fundador/' },
+  suppliers: { en: '/suppliers/', es: '/es/proveedores/' },
   privacy: { en: '/privacy/', es: '/es/privacidad/' },
   terms: { en: '/terms/', es: '/es/terminos/' },
 };
@@ -42,6 +45,7 @@ export const lastmod: Record<PageKey, string> = {
   log: '2026-11-20',
   studio: '2026-11-20',
   founder: '2026-11-20',
+  suppliers: '2026-12-29',
   privacy: '2026-11-03',
   terms: '2026-11-03',
 };
@@ -312,6 +316,7 @@ const en = {
     services: 'Services',
     company: 'Company',
     log: 'Log',
+    suppliers: 'Suppliers',
     cta: 'Talk to us',
   },
   dateFmt: 'en-US',
@@ -343,6 +348,10 @@ const en = {
     founder: {
       title: 'Walter La Madriz, telecom engineer and software founder',
       description: 'Walter La Madriz, telecommunications engineer with 15 years in telecom, founded MAXNOVA & LUCI GLOBAL LLC in Florida to build SaaS for Latin America.',
+    },
+    suppliers: {
+      title: 'Wholesale purchasing for brands and distributors | Maxnova & Luci',
+      description: 'MAXNOVA & LUCI GLOBAL LLC buys new products wholesale from US brands and authorized distributors, for online resale. Company details and purchasing contact.',
     },
     privacy: {
       title: 'Privacy policy | Maxnova & Luci Global',
@@ -649,6 +658,27 @@ const en = {
     ],
     more: 'Keep reading',
   },
+  suppliersPage: {
+    h1: 'We buy wholesale from brands and distributors',
+    lead: `${LEGAL_NAME} is a Florida company with two lines of work: software, and the resale of products. This page is for brands and authorized distributors considering us as a wholesale account.`,
+    cta: 'Email purchasing',
+    sections: [
+      { h: 'What we buy', p: ['New products in their original packaging, bought from the brand or from a distributor the brand authorizes. We do not buy used, refurbished or gray-market goods.'] },
+      { h: 'Where we sell', p: ['Online, to customers in the United States, on marketplaces that include Amazon. If your brand restricts marketplaces, tell us first: we do not list products where the brand does not allow it.', 'We follow your written MAP policy.'] },
+      { h: 'How we order', p: ['Our resale line is new. We start with a small first order, measure how it sells and reorder what works. We would rather say so than promise volumes we cannot back up yet.'] },
+      { h: 'What we send to open an account', p: ['Our Florida Annual Resale Certificate, the company registration and any other form your credit or accounts team asks for.'] },
+    ],
+    factsH2: 'Company details for your account form',
+    facts: [
+      { k: 'Legal name', v: LEGAL_NAME },
+      { k: 'Entity type', v: 'Florida limited liability company' },
+      { k: 'Document number', v: `${DOC_NUMBER} (Sunbiz)`, href: SUNBIZ_URL },
+      { k: 'Address', v: `${ADDRESS_LINE}, USA` },
+      { k: 'Contact', v: FOUNDER },
+      { k: 'Purchasing email', v: PURCHASING_EMAIL, href: `mailto:${PURCHASING_EMAIL}` },
+      { k: 'Phone', v: PHONE, href: PHONE_HREF },
+    ],
+  },
   founderPage: {
     h1: 'Walter La Madriz: from telecom engineer to software founder in Florida',
     lead: `Walter La Madriz is a telecommunications engineer and the founder of ${LEGAL_NAME}, a Florida software company that builds and runs DypOS, moyiq and Esmalia for Latin America.`,
@@ -761,6 +791,7 @@ const es: Copy = {
     services: 'Servicios',
     company: 'Empresa',
     log: 'Registro',
+    suppliers: 'Proveedores',
     cta: 'Hablemos',
   },
   dateFmt: 'es-419',
@@ -792,6 +823,10 @@ const es: Copy = {
     founder: {
       title: 'Walter La Madriz, ingeniero de telecom y fundador de software',
       description: 'Walter La Madriz, ingeniero de telecomunicaciones con 15 años en telecom, fundó MAXNOVA & LUCI GLOBAL LLC en Florida para construir SaaS para Latinoamérica.',
+    },
+    suppliers: {
+      title: 'Compras mayoristas a marcas y distribuidores | Maxnova & Luci',
+      description: 'MAXNOVA & LUCI GLOBAL LLC compra productos nuevos al por mayor a marcas y distribuidores autorizados de EE. UU. para revenderlos en línea. Datos y contacto.',
     },
     privacy: {
       title: 'Política de privacidad | Maxnova & Luci Global',
@@ -1097,6 +1132,27 @@ const es: Copy = {
       { h: '¿Cómo lo verifico?', p: [`Busca el número de documento ${DOC_NUMBER} en Sunbiz, el registro de la División de Corporaciones de Florida: la empresa se registró el 20 de abril de 2026. Este sitio además mide cada minuto si cada producto responde y lleva un registro fechado de lo que se entrega.`] },
     ],
     more: 'Sigue leyendo',
+  },
+  suppliersPage: {
+    h1: 'Compramos al por mayor a marcas y distribuidores',
+    lead: `${LEGAL_NAME} es una empresa de Florida con dos líneas de trabajo: software y reventa de productos. Esta página es para marcas y distribuidores autorizados que evalúan abrirnos una cuenta mayorista.`,
+    cta: 'Escribir a compras',
+    sections: [
+      { h: 'Qué compramos', p: ['Productos nuevos en su empaque original, comprados a la marca o a un distribuidor autorizado por ella. No compramos productos usados, reacondicionados ni del mercado gris.'] },
+      { h: 'Dónde vendemos', p: ['En línea, a clientes de Estados Unidos, en marketplaces que incluyen Amazon. Si tu marca restringe los marketplaces, dínoslo primero: no publicamos productos donde la marca no lo permite.', 'Respetamos tu política escrita de precio mínimo anunciado (MAP).'] },
+      { h: 'Cómo pedimos', p: ['Nuestra línea de reventa es nueva. Empezamos con un primer pedido pequeño, medimos cómo se vende y reponemos lo que funciona. Preferimos decirlo antes que prometer volúmenes que todavía no podemos respaldar.'] },
+      { h: 'Qué enviamos para abrir la cuenta', p: ['Nuestro certificado anual de reventa de Florida, el registro de la empresa y cualquier otro formulario que pida tu equipo de crédito o de cuentas.'] },
+    ],
+    factsH2: 'Datos de la empresa para tu formulario',
+    facts: [
+      { k: 'Razón social', v: LEGAL_NAME },
+      { k: 'Tipo de entidad', v: 'Sociedad de responsabilidad limitada (LLC) de Florida' },
+      { k: 'Número de documento', v: `${DOC_NUMBER} (Sunbiz)`, href: SUNBIZ_URL },
+      { k: 'Dirección', v: `${ADDRESS_LINE}, USA` },
+      { k: 'Contacto', v: FOUNDER },
+      { k: 'Email de compras', v: PURCHASING_EMAIL, href: `mailto:${PURCHASING_EMAIL}` },
+      { k: 'Teléfono', v: PHONE, href: PHONE_HREF },
+    ],
   },
   founderPage: {
     h1: 'Walter La Madriz: de ingeniero de telecomunicaciones a fundador de software en Florida',
