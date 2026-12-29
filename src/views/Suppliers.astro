@@ -1,0 +1,30 @@
+---
+import Arrow from '../components/Arrow.astro';
+import { PURCHASING_EMAIL, routes, type Copy } from '../i18n/content';
+interface Props { t: Copy }
+const { t } = Astro.props;
+const c = t.suppliersPage;
+---
+<header class="page-head">
+  <div class="container">
+    <h1>{c.h1}</h1>
+    <p class="page-head__lead">{c.lead}</p>
+    <div class="actions"><a class="btn btn--primary" href={`mailto:${PURCHASING_EMAIL}`}>{c.cta}<Arrow /></a></div>
+  </div>
+</header>
+
+<div class="container">
+  <article class="article">
+    {c.sections.map((s) => <section><h2>{s.h}</h2>{s.p.map((p) => <p>{p}</p>)}</section>)}
+    <section>
+      <h2>{c.factsH2}</h2>
+      <dl class="ledger">
+        {c.facts.map((r) => <div><dt>{r.k}</dt><dd>{r.href ? <a href={r.href}>{r.v}</a> : r.v}</dd></div>)}
+      </dl>
+    </section>
+    <nav class="article__more" aria-label={t.studioPage.more}>
+      <a class="link" href={routes.company[t.lang]}>{t.nav.company}<Arrow /></a>
+      <a class="link" href={routes.founder[t.lang]}>{t.companyPage.founderH2}<Arrow /></a>
+    </nav>
+  </article>
+</div>
