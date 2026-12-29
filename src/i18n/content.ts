@@ -38,7 +38,7 @@ export const routes: Record<PageKey, Record<Lang, string>> = {
 
 /** Date of the last real content change per page. Used by the sitemap: update it when the page changes. */
 export const lastmod: Record<PageKey, string> = {
-  home: '2026-11-20',
+  home: '2026-12-29',
   products: '2026-11-20',
   services: '2026-11-20',
   company: '2026-11-23',
@@ -472,7 +472,7 @@ const en = {
       done: [
         { t: 'LLC filed in Florida', s: 'April 20, 2026' },
         { t: 'Subscriptions billed in dollars', s: 'moyiq and Esmalia' },
-        { t: 'Amazon seller account open', s: 'first purchase in preparation' },
+        { t: 'Amazon seller account open', s: 'first purchase made, shipment in preparation' },
       ],
       case: { label: 'I want to sell in the US', msg: 'I want to sell or get paid in the US and your operating experience would help.' },
       disclaimer: 'Operating experience, not legal or tax advice.',
@@ -947,7 +947,7 @@ const es: Copy = {
       done: [
         { t: 'LLC registrada en Florida', s: '20 de abril de 2026' },
         { t: 'Suscripciones cobrando en dólares', s: 'moyiq y Esmalia' },
-        { t: 'Cuenta de vendedor de Amazon abierta', s: 'primera compra en preparación' },
+        { t: 'Cuenta de vendedor de Amazon abierta', s: 'primera compra hecha, envío en preparación' },
       ],
       case: { label: 'Quiero vender en EE. UU.', msg: 'Quiero vender o cobrar en EE. UU. y me sirve su experiencia operativa.' },
       disclaimer: 'Experiencia operativa, no asesoría legal ni tributaria.',
